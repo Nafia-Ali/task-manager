@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
+import API_URL from "../config";
 function Dashboard() {
     const navigate = useNavigate();
 
@@ -18,7 +18,7 @@ function Dashboard() {
     const fetchTasks = async () => {
         try {
             const response = await axios.get(
-                "http://localhost:5001/api/tasks",
+                `${API_URL}/api/tasks`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -56,7 +56,7 @@ function Dashboard() {
         try {
             if (editId !== null) {
                 await axios.put(
-                    `http://localhost:5001/api/tasks/${editId}`,
+                   `${API_URL}/api/tasks/${editId}`,
                     {
                         title,
                         description
@@ -69,7 +69,7 @@ function Dashboard() {
                 );
             } else {
                 await axios.post(
-                    "http://localhost:5001/api/tasks",
+                    `${API_URL}/api/tasks`,
                     {
                         title,
                         description
@@ -97,7 +97,7 @@ function Dashboard() {
     const handleDelete = async (id) => {
         try {
             await axios.delete(
-                `http://localhost:5001/api/tasks/${id}`,
+               `${API_URL}/api/tasks/${id}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -120,7 +120,7 @@ function Dashboard() {
                     : "pending";
 
             await axios.put(
-                `http://localhost:5001/api/tasks/${task._id}`,
+                `${API_URL}/api/tasks/${task._id}`,
                 {
                     status: newStatus
                 },
